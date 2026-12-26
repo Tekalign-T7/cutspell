@@ -1,0 +1,6 @@
+{
+  "name": "CutSpell",
+  "description": "Personal English spelling teacher using animated word-inside-word cut-tile separation, spaced repetition revision, and interactive spelling tests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

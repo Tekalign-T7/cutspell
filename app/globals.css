@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+:root {
+  --canvas: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #11131b;
+  --ink-muted: #5d6172;
+  --stage-blue: #6aa8e8;
+  --pastel-lavender: #b2a0fa;
+  --pastel-amber: #fec96b;
+  --pastel-sky: #a7d2fa;
+  --pastel-pink: #f8a6ee;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.cut-tile-shadow {
+  box-shadow: 0 10px 24px -6px rgba(17, 19, 27, 0.24),
+    0 2px 6px rgba(17, 19, 27, 0.14);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
