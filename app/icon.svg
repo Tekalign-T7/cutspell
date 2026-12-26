@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="16" fill="#6AA8E8"/>
+  <!-- Left white sliced capsule piece with crisp black rails -->
+  <g transform="translate(-1.5, -1) rotate(-4 19 32)">
+    <path d="M21 19 A13 13 0 0 0 8 32 A13 13 0 0 0 21 45 L29.5 45 L29.5 19 Z" fill="#FFFFFF" stroke="#11131B" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M22.5 28.4 A4.2 4.2 0 1 0 22.5 35.6" fill="none" stroke="#11131B" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+  <!-- Right warm-amber sliced capsule piece with crisp black rails -->
+  <g transform="translate(1.5, 1) rotate(4 45 32)">
+    <path d="M34.5 19 L43 19 A13 13 0 0 1 56 32 A13 13 0 0 1 43 45 L34.5 45 Z" fill="#FFE7AC" stroke="#11131B" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M44.5 28.6 C44.5 26.8 39.2 26.8 39.2 29.2 C39.2 31.8 45 31.4 45 34.4 C45 37 39 37 39 34.8" fill="none" stroke="#11131B" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

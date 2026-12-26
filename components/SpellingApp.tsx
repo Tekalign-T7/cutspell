@@ -175,7 +175,7 @@ export default function SpellingApp() {
     : '';
 
   return (
-    <div className="min-h-[100dvh] bg-[#F7F7F5] text-[#11131B] flex flex-col">
+    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#F7F7F5] text-[#11131B] flex flex-col">
       {/* Top Bar: App-native compact header on mobile, clean 3-zone bar on desktop */}
       <header className="sticky top-0 z-30 safe-top bg-[#F7F7F5]/92 backdrop-blur-md border-b border-[#11131B]/6">
         <div className="max-w-6xl mx-auto h-[60px] md:h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 md:gap-8">

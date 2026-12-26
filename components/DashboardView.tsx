@@ -115,63 +115,65 @@ export default function DashboardView({
     <div className="space-y-4 sm:space-y-6 lg:space-y-8">
       {/* Top Hero Grid: Lavender Daily Challenge + Signature Live Cut-Tile Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-stretch">
-        {/* Daily Challenge Card (Lavender — exact mobile app feel from reference) */}
+        {/* Daily Challenge Card (Lavender — clean flex split with transparent 3D cutout) */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-6 relative overflow-hidden rounded-[26px] sm:rounded-[28px] bg-[#B2A0FA] p-5 sm:p-8 flex flex-col justify-between min-h-[196px] sm:min-h-[250px]"
+          className="lg:col-span-6 relative overflow-hidden rounded-[26px] sm:rounded-[28px] bg-[#B2A0FA] p-5 sm:p-7 flex items-stretch justify-between gap-3 sm:gap-5 min-h-[212px] sm:min-h-[260px]"
         >
-          <div className="relative z-10 max-w-[65%] sm:max-w-[68%]">
-            <p className="text-[11px] sm:text-xs font-semibold text-[#11131B]/70 mb-1.5">
-              Daily mission · {dailyDone}/{dailyTotal} words
-            </p>
-            <h1 className="font-display font-bold text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.06] tracking-[-0.025em] text-[#11131B] text-balance">
-              Daily challenge
-            </h1>
-            <p className="mt-1.5 sm:mt-2.5 text-[13px] sm:text-[15px] text-[#11131B]/80 leading-snug sm:leading-relaxed max-w-[24ch]">
-              Split 5 tricky words apart and lock them in.
-            </p>
-          </div>
-
-          {/* 3D tactile ceramic block artwork */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-4 sm:-right-6 -bottom-2 sm:-bottom-4 w-[138px] sm:w-[46%] max-w-[240px] aspect-square flex items-end justify-end"
-          >
-            <Image
-              src="/images/daily-challenge.jpg"
-              alt="Matte geometric stacked blocks illustration"
-              fill
-              sizes="(max-width: 640px) 138px, 240px"
-              priority
-              referrerPolicy="no-referrer"
-              className="object-contain mix-blend-multiply opacity-95"
-            />
-          </div>
-
-          <div className="relative z-10 mt-5 sm:mt-6 space-y-2.5 max-w-[60%] sm:max-w-[62%]">
-            <div className="h-1.5 sm:h-2 w-full rounded-full bg-[#11131B]/15 overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${dailyPercent}%` }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="h-full rounded-full bg-[#11131B]"
-              />
+          <div className="relative z-10 flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <p className="text-[11px] sm:text-xs font-semibold text-[#11131B]/70 mb-1.5">
+                Daily mission · {dailyDone}/{dailyTotal} words
+              </p>
+              <h1 className="font-display font-bold text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.06] tracking-[-0.025em] text-[#11131B] text-balance">
+                Daily challenge
+              </h1>
+              <p className="mt-2 text-[13px] sm:text-[15px] text-[#11131B]/80 leading-snug sm:leading-relaxed max-w-[26ch]">
+                Split 5 tricky words apart and lock them in.
+              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={onStartDaily}
-              className="inline-flex items-center gap-1.5 min-h-[42px] sm:min-h-[44px] px-4 sm:px-5 rounded-full bg-[#11131B] text-white text-[13px] sm:text-sm font-semibold hover:bg-[#232638] active:scale-[0.97] transition whitespace-nowrap cursor-pointer"
-            >
-              {dailyDone === dailyTotal
-                ? 'Play Again'
-                : dailyDone > 0
-                ? 'Continue'
-                : 'Start'}
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </button>
+            <div className="mt-5 sm:mt-6 space-y-2.5 max-w-[240px]">
+              <div className="h-1.5 sm:h-2 w-full rounded-full bg-[#11131B]/15 overflow-hidden">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${dailyPercent}%` }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="h-full rounded-full bg-[#11131B]"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={onStartDaily}
+                className="inline-flex items-center gap-1.5 min-h-[42px] sm:min-h-[44px] px-5 rounded-full bg-[#11131B] text-white text-[13px] sm:text-sm font-semibold hover:bg-[#232638] active:scale-[0.97] transition whitespace-nowrap cursor-pointer"
+              >
+                {dailyDone === dailyTotal
+                  ? 'Play Again'
+                  : dailyDone > 0
+                  ? 'Continue'
+                  : 'Start'}
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Transparent 3D ceramic block cutout — zero box, zero overlap */}
+          <div
+            aria-hidden="true"
+            className="relative shrink-0 self-center w-[108px] sm:w-[148px] h-[184px] sm:h-[238px] -mr-1 sm:mr-1"
+          >
+            <Image
+              src="/images/daily-challenge-cutout.png"
+              alt="Matte geometric stacked blocks illustration"
+              fill
+              sizes="(max-width: 640px) 108px, 148px"
+              priority
+              referrerPolicy="no-referrer"
+              className="object-contain object-bottom drop-shadow-[0_12px_18px_rgba(17,19,27,0.12)]"
+            />
           </div>
         </motion.section>
 
@@ -354,15 +356,15 @@ export default function DashboardView({
             </div>
           </motion.button>
 
-          {/* Right Top Sky Blue Card — Tricky Word Lab */}
+          {/* Right Top Sky Blue Card — Tricky Word Lab with seamless transparent cutout */}
           <motion.button
             type="button"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
             onClick={onStartTricky}
-            className="col-span-1 md:col-span-4 relative overflow-hidden text-left rounded-[24px] sm:rounded-[28px] bg-[#A7D2FA] p-4 sm:p-6 flex flex-col justify-between min-h-[146px] sm:min-h-[210px] cursor-pointer transition-shadow hover:shadow-md"
+            className="col-span-1 md:col-span-4 relative overflow-hidden text-left rounded-[24px] sm:rounded-[28px] bg-[#A7D2FA] p-4 sm:p-6 flex flex-col justify-between min-h-[158px] sm:min-h-[214px] cursor-pointer transition-shadow hover:shadow-md"
           >
-            <div className="relative z-10">
+            <div className="relative z-10 max-w-[92%] sm:max-w-[78%]">
               <p className="text-[11px] sm:text-xs font-semibold text-[#11131B]/70">
                 Tricky set
               </p>
@@ -374,24 +376,26 @@ export default function DashboardView({
               </p>
             </div>
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-4 -bottom-4 w-[88px] sm:w-[52%] max-w-[165px] aspect-square"
-            >
-              <Image
-                src="/images/balance-lab.jpg"
-                alt="Minimalist matte ceramic spheres illustration"
-                fill
-                sizes="(max-width: 640px) 88px, 165px"
-                referrerPolicy="no-referrer"
-                className="object-contain mix-blend-multiply opacity-95"
-              />
-            </div>
+            <div className="relative z-10 mt-6 flex items-end justify-between gap-2 w-full">
+              <span className="inline-flex items-center gap-1 text-[12px] sm:text-sm font-semibold text-[#11131B] shrink-0 pb-0.5">
+                <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                Open
+              </span>
 
-            <span className="relative z-10 mt-4 inline-flex items-center gap-1 text-[12px] sm:text-sm font-semibold text-[#11131B]">
-              <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              Open
-            </span>
+              <div
+                aria-hidden="true"
+                className="relative w-[96px] sm:w-[168px] h-[34px] sm:h-[54px] -mr-2 -mb-1 shrink-0"
+              >
+                <Image
+                  src="/images/balance-lab-cutout.png"
+                  alt="Minimalist matte ceramic spheres illustration"
+                  fill
+                  sizes="(max-width: 640px) 96px, 168px"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-right-bottom"
+                />
+              </div>
+            </div>
           </motion.button>
 
           {/* Right Bottom Pink Quick Action Circles (exact reference motif!) */}

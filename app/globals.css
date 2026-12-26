@@ -22,8 +22,7 @@ html,
 body {
   background-color: var(--canvas);
   color: var(--ink);
-  overflow-x: hidden;
-  overscroll-behavior-y: none;
+  min-height: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
